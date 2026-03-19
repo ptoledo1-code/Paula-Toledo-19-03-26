@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Examen Práctico - Diseño Web 1</title>
+    <!--recuerden vincular el archivo css con la ruta correspondiente-->
+    <link rel="stylesheet" href="aca la ruta css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <nav class="card nav-section">
+            <a href="#" class="link-inicio">Inicio</a>
+            <a href="https://github.com/ptoledo1-code" target="_blank" class="btn-github">Ver mi GitHub</a>
+            <button id="darkModeBtn">🌙 Modo Oscuro</button>
+        </nav>
+
+        <header class="card profile-section">
+            <div class="foto-perfil-wrapper">
+                <img src="img/yo.jpg" alt="Mi Foto" class="profile-img">
+            </div>
+            <h2>Mi Perfil Profesional</h2>
+            <p class="description">
+                Durante este curso de Diseño Web 1, aprendí las bases para crear páginas web, desde la estructura con HTML hasta la aplicación de estilos con CSS. También entendí la importancia de la organización del contenido, la estética visual y la experiencia del usuario. Este curso me permitió desarrollar mi creatividad y empezar a transformar ideas en sitios web funcionales y atractivos.
+        </header>
+
+        <section class="card">
+            <h3>Mis Hobbies</h3>
+            <p>Me gusta leer, escuchar música y mantenerme activa a través del deporte. También tengo un gran interés por el maquillaje y el cuidado personal, y disfruto mucho las actividades creativas relacionadas con la belleza.</p>
+        </section>
+
+        <section class="card software-section">
+            <h3>Software de Diseño que manejo</h3>
+            <div class="software-grid">
+                
+                <div class="software-item">
+                    <img src="img/photoshop.png" alt="Icono PS" class="software-icon">
+                    <span class="software-name">Photoshop</span>
+                </div>
+                
+                <div class="software-item">
+                    <img src="img/illustrator.png" alt="Icono AI" class="software-icon">
+                    <span class="software-name">Illustrator</span>
+                </div>
+                
+                <div class="software-item">
+                    <img src="img/figma3.png" alt="Icono Figma" class="software-icon">
+                    <span class="software-name">Figma</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Lo que más me gusta de mi Carrera</h3>
+            <ol class="lista-custom">
+                <li>La creatividad que me permite desarrollar ideas originales</li>
+                <li>Conocimiento sobre los clientes y como llegar a ellos</li>
+                <li>Analisis de datos</li>
+            </ol>
+        </section>
+
+        <section class="card highlight">
+            <h3>¿Qué más quiero aprender de Diseño Web?</h3>
+            <p>En diseño web me gustaría aprender más sobre la vinculación y uso del JavaScript, centrarnos más en la parte de programación.</p>
+        </section>
+
+        <section class="card opinion-section">
+            <h3>Opinión sobre el Profesor</h3>
+            <p>"El profesor ha demostrado gran paciencia ante el grupo. Intenta explicar de una manera didactica."</p>
+            
+            <div class="firma-wrapper">
+                <p>Atentamente:</p>
+                <img src="img/firma.png" alt="Firma del estudiante" class="firma-img">
+                <p class="profe-name">Estudiante: Paula Alejandra Toledo Duran</p>
+            </div>
+        </section>
+
+        <footer class="card footer-section">
+            <p>Sígueme en mis redes:</p>
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@alejandra_duran10?_r=1&_t=ZS-94Rg2XziOSS" class="social-link">Tiktok</a>
+                <a href="https://www.behance.net/paulaatoledod" class="social-link">Behance</a>
+                <a href="https://www.facebook.com/share/16u2qE79Pu/" class="social-link">Facebook</a>
+                <a href="https://www.instagram.com/aleja_priv02?igsh=MWk2eWEwNzhreDM4cw==" class="social-link">Instagram</a>
+            </div>
+        </footer>
+
+    </div>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  });
+
+  // Selecciona todas las tarjetas
+  const hiddenElements = document.querySelectorAll('.card');
+  hiddenElements.forEach((el) => {
+    el.classList.add('hidden'); // Añade la clase oculta inicialmente
+    observer.observe(el);
+  });
+</script>
+<script>
+  const fecha = new Date();
+  const hora = fecha.getHours();
+  let saludo;
+
+  if (hora >= 6 && hora < 12) {
+    saludo = "¡Buenos días! 🌅";
+  } else if (hora >= 12 && hora < 18) {
+    saludo = "¡Buenas tardes! ☕";
+  } else {
+    saludo = "¡Buenas noches! 🌙";
+  }
+
+  // Cambia el texto del H2 en la sección de perfil
+  document.querySelector('.profile-section h2').textContent = saludo + " Bienvenido a mi Perfil";
+</script>
+<script>
+  const btn = document.getElementById('darkModeBtn');
+  btn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-theme');
+    // Cambia el texto del botón
+    if(document.body.classList.contains('dark-theme')) {
+      btn.textContent = "☀️ Modo Claro";
+    } else {
+      btn.textContent = "🌙 Modo Oscuro";
+    }
+  });
+</script>
+</body>
+</html>
